@@ -32,6 +32,7 @@ export default function Dashboard() {
     setIsManual(true); // Enable manual mode to apply changes
     
     let newTemp = manualTemp;
+    let newHumidity = manualHumidity;
     let newPref = preference;
     let newOccupancy = manualOccupancy;
     let message = "";
@@ -48,54 +49,72 @@ export default function Dashboard() {
 
     const commandLower = command.toLowerCase();
 
-    // Multilingual Keyword Matching
-    // English: hot, sweating, burning, warm | cold, freezing, shivering | eco, save | comfort, normal
-    // Hindi: garmi (hot), garam (hot), paseena (sweat) | thandi (cold), sardi (cold) | bachao (save) | aaram (comfort)
-    // Kannada: sheke (hot), bisi (hot) | chali (cold), thampu (cool/cold) | ulisi (save) | aaraama (comfort)
+    // Multilingual Keyword Matching (Including Native Scripts for robustness)
     
     const isHot = [
       // English
-      "hot", "sweating", "burning", "warm", "boiling", "melting", "turn on ac", "ac on",
+      "hot", "sweating", "burning", "warm", "boiling", "melting", "turn on ac", "ac on", "summer", "heat",
       // Hindi
-      "garmi", "garam", "paseena", "tapman", "ac chalao", "bohot garam",
+      "garmi", "garam", "paseena", "tapman", "ac chalao", "bohot garam", "garami",
+      "गर्मी", "गर्म", "पसीना", "तापमान",
       // Kannada
-      "sheke", "bisi", "uri", "bevaru", "ac haaku", "thumba sheke", "kaayuthide", "bisilu"
+      "sheke", "bisi", "uri", "bevaru", "ac haaku", "thumba sheke", "kaayuthide", "bisilu", "uri sheke",
+      "ಶಖೆ", "ಬಿಸಿ", "ಉರಿ", "ಬೆವರು", "ಎಸಿ ಹಾಕು", "ತುಂಬಾ ಶಖೆ", "ಕಾಯುತ್ತಿದೆ", "ಬಿಸಿಲು"
     ].some(keyword => commandLower.includes(keyword));
 
     const isCold = [
       // English
-      "cold", "freezing", "shivering", "chilly", "ice", "turn on heater", "heater on",
+      "cold", "freezing", "shivering", "chilly", "ice", "turn on heater", "heater on", "winter", "coolness",
       // Hindi
-      "thandi", "sardi", "thanda", "kaamp", "heater chalao",
+      "thandi", "sardi", "thanda", "kaamp", "heater chalao", "thand",
+      "ठंडी", "सर्दी", "ठंडा", "कांप", "हीटर",
       // Kannada
-      "chali", "thampu", "nadugu", "heater haaku", "thampagide", "tumba chali"
+      "chali", "thampu", "nadugu", "heater haaku", "thampagide", "tumba chali", "chali agtide",
+      "ಚಳಿ", "ತಂಪು", "ನಡುಗು", "ಹೀಟರ್ ಹಾಕು", "ತಂಪಾಗಿದೆ", "ತುಂಬಾ ಚಳಿ"
+    ].some(keyword => commandLower.includes(keyword));
+
+    const isRainy = [
+      // English
+      "rain", "rainy", "humid", "humidity", "wet", "monsoon", "sticky", "muggy",
+      // Hindi
+      "baarish", "barish", "nami", "chipchipa", "geela",
+      "बारिश", "नमी", "चिपचिपा", "गीला",
+      // Kannada
+      "male", "malle", "teva", "tevamsha", "thampu gaali",
+      "ಮಳೆ", "ತೇವಾಂಶ", "ತಂಪು ಗಾಳಿ"
     ].some(keyword => commandLower.includes(keyword));
 
     const isEco = [
       // English
-      "eco", "save", "energy", "bill", "efficient", "green",
+      "eco", "save", "energy", "bill", "efficient", "green", "savings",
       // Hindi
-      "bachao", "bijli", "kam", "kifayati",
+      "bachao", "bijli", "kam", "kifayati", "bachat",
+      "बचाओ", "बिजली", "कम", "किफायती", "बचत",
       // Kannada
-      "ulisi", "vidyut", "power", "bill", "kammi", "current ulisi"
+      "ulisi", "vidyut", "power", "bill", "kammi", "current ulisi", "ulitaaya",
+      "ಉಳಿಸಿ", "ವಿದ್ಯುತ್", "ಬಿಲ್", "ಕಮ್ಮಿ", "ಕರೆಂಟ್ ಉಳಿಸಿ", "ಉಳಿತಾಯ"
     ].some(keyword => commandLower.includes(keyword));
 
     const isComfort = [
       // English
-      "comfort", "normal", "relax", "good", "fine", "okay", "reset",
+      "comfort", "normal", "relax", "good", "fine", "okay", "reset", "standard",
       // Hindi
-      "aaram", "theek", "sahi", "mast",
+      "aaram", "theek", "sahi", "mast", "samanya",
+      "आराम", "ठीक", "सही", "मस्त", "सामान्य",
       // Kannada
-      "aaraama", "sari", "chennagide", "sama", "normal aagi"
+      "aaraama", "sari", "chennagide", "sama", "normal aagi", "aramagide",
+      "ಆರಾಮ", "ಸರಿ", "ಚೆನ್ನಾಗಿದೆ", "ಸಮ", "ನಾರ್ಮಲ್ ಆಗಿ", "ಆರಾಮಾಗಿದೆ"
     ].some(keyword => commandLower.includes(keyword));
 
     const isOff = [
       // English
-      "off", "stop", "shutdown", "leave", "vacant", "going out", "exit",
+      "off", "stop", "shutdown", "leave", "vacant", "going out", "exit", "power off",
       // Hindi
-      "band", "ruko", "jaa raha hu", "khali",
+      "band", "ruko", "jaa raha hu", "khali", "band karo",
+      "बंद", "रुको", "जा रहा हूं", "खाली", "बंद करो",
       // Kannada
-      "nillisi", "bandh", "hoguthiddene", "khali", "off maadu"
+      "nillisi", "bandh", "hoguthiddene", "khali", "off maadu", "nillisu",
+      "ನಿಲ್ಲಿಸಿ", "ಬಂದ್", "ಹೋಗುತ್ತಿದ್ದೇನೆ", "ಖಾಲಿ", "ಆಫ್ ಮಾಡು", "ನಿಲ್ಲಿಸು"
     ].some(keyword => commandLower.includes(keyword));
 
 
@@ -109,6 +128,12 @@ export default function Dashboard() {
       newPref = "comfort";
       message = "I understand you are feeling cold. Activating Heating Mode";
       setpointMsg = "The AC set point is set to 25 degrees Celsius";
+    } else if (isRainy) {
+      newTemp = 24;
+      newHumidity = 60; // Update humidity for dehumidification scenario
+      newPref = "balanced";
+      message = "I understand it is rainy or humid. Activating Dehumidification Mode";
+      setpointMsg = "The AC set point is set to 24 degrees Celsius with humidity control";
     } else if (isEco) {
       newPref = "eco";
       message = "Optimizing for Energy Saving";
@@ -123,19 +148,20 @@ export default function Dashboard() {
       message = "Simulating Vacancy";
       setpointMsg = "Power saving mode active. Set point is 28 degrees Celsius";
     } else {
-      toast({ title: "Unknown Command", description: "Try saying 'I am feeling hot' or 'Bahut garmi hai'", variant: "destructive" });
+      toast({ title: "Unknown Command", description: "Try saying 'I am feeling hot', 'Thumba sheke', or 'Baarish ho rahi hai'", variant: "destructive" });
       return;
     }
 
     // Update State
     setManualTemp(newTemp);
+    setManualHumidity(newHumidity);
     setPreference(newPref);
     setManualOccupancy(newOccupancy);
 
     // Force Immediate UI Update
     const newSensors = {
       temperature: newTemp,
-      humidity: manualHumidity,
+      humidity: newHumidity,
       co2: sensors.co2,
       occupancy: newOccupancy ? 1 : 0
     };
