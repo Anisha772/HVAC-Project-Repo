@@ -33,6 +33,24 @@ export default function Dashboard() {
   const [preference, setPreference] = useState("balanced");
   const [isListening, setIsListening] = useState(false);
 
+  // Greeting on mount
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      const greeting = "Welcome to your Smart Building Dashboard. System is operating normally.";
+      toast({
+        title: "Welcome Back",
+        description: greeting,
+      });
+      
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utterance = new SpeechSynthesisUtterance(greeting);
+        window.speechSynthesis.speak(utterance);
+      }
+    }, 1000); // Slight delay to allow UI to load
+    return () => clearTimeout(timer);
+  }, []);
+
   // Effect to simulate data change when switching zones
   useEffect(() => {
     // Reset sensors slightly when zone changes to simulate different room conditions
