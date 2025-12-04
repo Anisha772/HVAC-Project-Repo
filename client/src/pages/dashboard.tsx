@@ -36,9 +36,9 @@ export default function Dashboard() {
   // Greeting on mount
   useEffect(() => {
     const timer = setTimeout(() => {
-      const greeting = "Smart Building Environment Control online. Real-time optimization active.";
+      const greeting = "Welcome to your Smart Building Dashboard. I am ready to assist you with environment control and monitoring.";
       toast({
-        title: "System Online",
+        title: "System Ready",
         description: greeting,
       });
       
