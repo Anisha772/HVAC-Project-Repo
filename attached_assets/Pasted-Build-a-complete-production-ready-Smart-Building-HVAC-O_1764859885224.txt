@@ -1,0 +1,145 @@
+Build a complete, production-ready Smart Building HVAC Optimization System using Python + Streamlit with a clean, modern UI.
+This project must run perfectly on Replit and also be suitable for pushing to GitHub as a portfolio project.
+
+📌 Core Requirements
+1️⃣ Use OpenWeatherMap API to fetch:
+City name (entered by user)
+
+Outside temperature (°C)
+
+Outside humidity
+
+Weather condition
+
+Handle invalid city names and API errors gracefully.
+
+2️⃣ Simulate indoor sensor readings inside the script:
+indoor_temperature → random between 20–30°C
+
+indoor_humidity → random between 30–70%
+
+CO2_level → random between 400–1500 ppm
+
+occupancy → random 0 or 1
+
+Write a function like:
+generate_indoor_sensor_data()
+
+3️⃣ Build a rule-based HVAC Control Engine with this logic:
+If indoor_temperature > 27°C →
+HVAC mode = “Cooling Mode”, recommended_setpoint = 23°C
+
+If indoor_temperature < 20°C →
+HVAC mode = “Heating Mode”, recommended_setpoint = 25°C
+
+If CO2_level > 1000 ppm →
+HVAC mode = “Ventilation Mode”, recommended_setpoint = indoor_temperature
+
+If occupancy == 0 →
+HVAC mode = “Power Saving Mode”, recommended_setpoint = 28°C
+
+Otherwise →
+HVAC mode = “Comfort Mode”, recommended_setpoint = 24–25°C
+
+Write this logic in a dedicated function:
+get_hvac_decision(indoor_temp, indoor_humidity, co2, occupancy)
+
+4️⃣ Build a beautiful Streamlit dashboard containing:
+🔹 MAIN UI SECTIONS:
+Header: “Smart Building HVAC Optimization System”
+
+Sidebar:
+
+City input
+
+API key input
+
+Refresh button
+
+Refresh interval selector
+
+Outside Weather Card:
+
+Temperature
+
+Humidity
+
+Weather condition
+
+Indoor Sensor Cards:
+
+Indoor temperature
+
+Indoor humidity
+
+CO₂ level
+
+Occupancy status
+
+HVAC Decision Panel:
+
+Current HVAC Mode
+
+Recommended AC setpoint
+
+Energy-efficiency indicator (progress bar or gauge)
+
+Charts using matplotlib or plotly:
+
+Temperature trend (10 simulated cycles)
+
+CO₂ level trend
+
+Automatic refresh logic (Timer-based or when user clicks Refresh)
+
+5️⃣ Project Architecture Requirements
+Use separate functions for:
+
+API fetch
+
+sensor data generation
+
+HVAC logic
+
+charts
+
+Write clean comments for every block of code
+
+Use Streamlit containers/columns for a polished dashboard layout
+
+Code must run immediately with:
+
+streamlit run main.py
+6️⃣ Additional Requirements
+Include a README.md explaining:
+
+Project overview
+
+Features
+
+Tech stack
+
+How to run on Replit
+
+How to deploy using Streamlit Community Cloud
+
+Include a requirements.txt with:
+
+streamlit
+requests
+plotly
+matplotlib
+Make UI modern and visually appealing (use Streamlit styling, columns, cards, containers)
+
+Code must be error-free, production-ready, clean, and professional.
+
+📌 Deliverables Needed in Replit Output
+main.py (Streamlit App)
+
+helper_functions.py (optional)
+
+requirements.txt
+
+README.md
+
+This project must be suitable for GitHub and must function end-to-end.
