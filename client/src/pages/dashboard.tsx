@@ -7,8 +7,9 @@ import { TrendCharts } from "@/components/dashboard/TrendCharts";
 import { ManualOverride } from "@/components/dashboard/ManualOverride";
 import { generateIndoorSensorData, getHVACDecision, IndoorData, HVACDecision } from "@/lib/hvac";
 import { fetchMockWeather, WeatherData } from "@/lib/mock-weather";
-import { Thermometer, Droplets, Wind, Users, RefreshCw, Activity } from "lucide-react";
+import { Thermometer, Droplets, Wind, Users, RefreshCw, Activity, MapPin } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import bgImage from "@assets/generated_images/abstract_modern_smart_building_glass_facade_background.png";
 
@@ -94,14 +95,34 @@ export default function Dashboard() {
             Real-time System Monitoring
           </p>
         </div>
-        <Button 
-          variant={isManual ? "secondary" : "outline"}
-          onClick={toggleSimulationMode}
-          className="gap-2 border-primary/20"
-        >
-          <RefreshCw className={isManual ? "" : "animate-spin-slow"} />
-          {isManual ? "Switch to Auto-Sim" : "Switch to Manual Input"}
-        </Button>
+
+        <div className="flex items-center gap-3 w-full md:w-auto">
+          <div className="relative flex-1 md:w-64">
+            <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
+            <Input 
+              placeholder="Enter City Location..." 
+              className="pl-9 bg-background/50 border-primary/20"
+              onKeyDown={(e) => {
+                if (e.key === 'Enter') {
+                  setCity(e.currentTarget.value);
+                  toast({
+                    title: "Location Updated",
+                    description: `Fetching weather data for ${e.currentTarget.value}...`,
+                  });
+                }
+              }}
+            />
+          </div>
+
+          <Button 
+            variant={isManual ? "secondary" : "outline"}
+            onClick={toggleSimulationMode}
+            className="gap-2 border-primary/20 whitespace-nowrap"
+          >
+            <RefreshCw className={isManual ? "" : "animate-spin-slow"} />
+            {isManual ? "Auto Mode" : "Manual Mode"}
+          </Button>
+        </div>
       </div>
 
       {/* Top Grid */}
