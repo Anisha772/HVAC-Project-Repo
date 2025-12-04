@@ -5,6 +5,7 @@ import { WeatherCard } from "@/components/dashboard/WeatherCard";
 import { HVACPanel } from "@/components/dashboard/HVACPanel";
 import { TrendCharts } from "@/components/dashboard/TrendCharts";
 import { ManualOverride } from "@/components/dashboard/ManualOverride";
+import { VoiceControl } from "@/components/dashboard/VoiceControl";
 import { generateIndoorSensorData, getHVACDecision, IndoorData, HVACDecision } from "@/lib/hvac";
 import { fetchMockWeather, WeatherData } from "@/lib/mock-weather";
 import { Thermometer, Droplets, Wind, Users, RefreshCw, Activity, MapPin } from "lucide-react";
@@ -25,6 +26,33 @@ export default function Dashboard() {
   const [manualHumidity, setManualHumidity] = useState(45);
   const [manualOccupancy, setManualOccupancy] = useState(true);
   const [preference, setPreference] = useState("balanced");
+  const [isListening, setIsListening] = useState(false);
+
+  const handleVoiceCommand = (command: string) => {
+    setIsManual(true); // Enable manual mode to apply changes
+    
+    if (command.includes("cool") || command.includes("cooling") || command.includes("cold")) {
+      setManualTemp(30); // Trigger cooling logic
+      setPreference("comfort");
+      toast({ title: "Voice Command Recognized", description: "Activating Cooling Mode (Simulated Temp: 30°C)" });
+    } else if (command.includes("heat") || command.includes("heating") || command.includes("hot") || command.includes("warm")) {
+      setManualTemp(18); // Trigger heating logic
+      setPreference("comfort");
+      toast({ title: "Voice Command Recognized", description: "Activating Heating Mode (Simulated Temp: 18°C)" });
+    } else if (command.includes("eco") || command.includes("save") || command.includes("energy")) {
+      setPreference("eco");
+      toast({ title: "Voice Command Recognized", description: "Activating Eco Preference" });
+    } else if (command.includes("comfort") || command.includes("normal")) {
+      setPreference("balanced");
+      setManualTemp(24);
+      toast({ title: "Voice Command Recognized", description: "Restoring Comfort Mode" });
+    } else if (command.includes("off") || command.includes("stop")) {
+      setManualOccupancy(false);
+      toast({ title: "Voice Command Recognized", description: "Simulating Vacancy (Power Saving)" });
+    } else {
+      toast({ title: "Unknown Command", description: "Try 'Cooling', 'Heating', 'Eco', or 'Comfort'", variant: "destructive" });
+    }
+  };
 
   const [sensors, setSensors] = useState<IndoorData>(generateIndoorSensorData());
   const [decision, setDecision] = useState<HVACDecision>(getHVACDecision(sensors));
@@ -125,6 +153,14 @@ export default function Dashboard() {
             <RefreshCw className={isManual ? "" : "animate-spin-slow"} />
             {isManual ? "Auto Mode" : "Manual Mode"}
           </Button>
+          
+          <div className="border-l border-white/10 pl-4">
+            <VoiceControl 
+              onCommand={handleVoiceCommand} 
+              isListening={isListening} 
+              setIsListening={setIsListening} 
+            />
+          </div>
         </div>
       </div>
 
