@@ -31,27 +31,78 @@ export default function Dashboard() {
   const handleVoiceCommand = (command: string) => {
     setIsManual(true); // Enable manual mode to apply changes
     
+    let newTemp = manualTemp;
+    let newPref = preference;
+    let newOccupancy = manualOccupancy;
+    let message = "";
+    let setpointMsg = "";
+
+    // Helper to speak text
+    const speak = (text: string) => {
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel(); // Stop previous speech
+        const utterance = new SpeechSynthesisUtterance(text);
+        window.speechSynthesis.speak(utterance);
+      }
+    };
+
     if (command.includes("cool") || command.includes("cooling") || command.includes("cold")) {
-      setManualTemp(30); // Trigger cooling logic
-      setPreference("comfort");
-      toast({ title: "Voice Command Recognized", description: "Activating Cooling Mode (Simulated Temp: 30°C)" });
+      newTemp = 30;
+      newPref = "comfort";
+      message = "Activating Cooling Mode";
+      // Based on logic: > 27°C -> Setpoint 23°C
+      setpointMsg = "The AC set point is set to 23 degrees Celsius"; 
     } else if (command.includes("heat") || command.includes("heating") || command.includes("hot") || command.includes("warm")) {
-      setManualTemp(18); // Trigger heating logic
-      setPreference("comfort");
-      toast({ title: "Voice Command Recognized", description: "Activating Heating Mode (Simulated Temp: 18°C)" });
+      newTemp = 18;
+      newPref = "comfort";
+      message = "Activating Heating Mode";
+      // Based on logic: < 20°C -> Setpoint 25°C
+      setpointMsg = "The AC set point is set to 25 degrees Celsius";
     } else if (command.includes("eco") || command.includes("save") || command.includes("energy")) {
-      setPreference("eco");
-      toast({ title: "Voice Command Recognized", description: "Activating Eco Preference" });
+      newPref = "eco";
+      message = "Activating Eco Preference";
+      // Logic: Eco preference usually overrides setpoint to 26°C or 28°C depending on occupancy
+      setpointMsg = "Optimizing set point for energy saving";
     } else if (command.includes("comfort") || command.includes("normal")) {
-      setPreference("balanced");
-      setManualTemp(24);
-      toast({ title: "Voice Command Recognized", description: "Restoring Comfort Mode" });
+      newPref = "balanced";
+      newTemp = 24; // Optimal range
+      message = "Restoring Comfort Mode";
+      setpointMsg = "The AC set point is set to 24 degrees Celsius";
     } else if (command.includes("off") || command.includes("stop")) {
-      setManualOccupancy(false);
-      toast({ title: "Voice Command Recognized", description: "Simulating Vacancy (Power Saving)" });
+      newOccupancy = false;
+      message = "Simulating Vacancy";
+      setpointMsg = "Power saving mode active. Set point is 28 degrees Celsius";
     } else {
       toast({ title: "Unknown Command", description: "Try 'Cooling', 'Heating', 'Eco', or 'Comfort'", variant: "destructive" });
+      return;
     }
+
+    // Update State
+    setManualTemp(newTemp);
+    setPreference(newPref);
+    setManualOccupancy(newOccupancy);
+
+    // Force Immediate UI Update
+    const newSensors = {
+      temperature: newTemp,
+      humidity: manualHumidity,
+      co2: sensors.co2,
+      occupancy: newOccupancy ? 1 : 0
+    };
+    setSensors(newSensors);
+
+    const newDecision = getHVACDecision(newSensors);
+    // Apply Eco override logic if needed (duplicating logic from useEffect for consistency)
+    if (newPref === 'eco' && newDecision.mode === 'Comfort Mode') {
+      newDecision.setpoint = 26;
+      newDecision.status = 'saving';
+      newDecision.reason = 'Eco Preference Active';
+    }
+    setDecision(newDecision);
+
+    // Feedback
+    toast({ title: "Voice Command Recognized", description: message });
+    speak(`${message}. ${setpointMsg}`);
   };
 
   const [sensors, setSensors] = useState<IndoorData>(generateIndoorSensorData());
