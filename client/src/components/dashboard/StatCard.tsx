@@ -16,32 +16,40 @@ interface StatCardProps {
 export function StatCard({ title, value, unit, icon: Icon, status = "normal", className }: StatCardProps) {
   return (
     <Card className={cn(
-      "backdrop-blur-md bg-card/50 border-white/10 overflow-hidden relative",
-      status === "warning" && "border-yellow-500/50 bg-yellow-500/10",
-      status === "critical" && "border-red-500/50 bg-red-500/10",
+      "border-none shadow-lg relative overflow-hidden group transition-all duration-300 hover:translate-y-[-2px]",
+      status === "normal" && "bg-card/50 hover:bg-card/70",
+      status === "warning" && "bg-yellow-500/10 hover:bg-yellow-500/20",
+      status === "critical" && "bg-destructive/10 hover:bg-destructive/20",
       className
     )}>
-      <div className="absolute top-0 right-0 p-4 opacity-10">
-        <Icon className="w-24 h-24" />
-      </div>
+      <div className={cn(
+        "absolute inset-0 opacity-0 group-hover:opacity-100 transition-opacity duration-500 pointer-events-none",
+        "bg-gradient-to-br from-white/5 to-transparent"
+      )} />
       
-      <CardHeader className="pb-2">
-        <CardTitle className="text-sm font-medium text-muted-foreground uppercase tracking-wider flex items-center gap-2">
-          <Icon className="w-4 h-4" />
-          {title}
-        </CardTitle>
-      </CardHeader>
-      <CardContent>
-        <div className="flex items-baseline gap-1">
-          <span className={cn(
-            "text-4xl font-bold font-mono tracking-tight",
-            status === "warning" && "text-yellow-500",
-            status === "critical" && "text-red-500",
-            status === "normal" && "text-foreground"
-          )}>
-            {value}
-          </span>
-          {unit && <span className="text-sm text-muted-foreground font-mono">{unit}</span>}
+      <CardContent className="p-6 flex items-center justify-between relative z-10">
+        <div>
+          <p className="text-xs font-medium text-muted-foreground uppercase tracking-wider mb-1">{title}</p>
+          <div className="flex items-baseline gap-1">
+            <span className={cn(
+              "text-3xl font-bold font-mono tracking-tight",
+              status === "warning" && "text-yellow-500",
+              status === "critical" && "text-destructive",
+              status === "normal" && "text-foreground"
+            )}>
+              {value}
+            </span>
+            {unit && <span className="text-xs text-muted-foreground font-mono font-medium">{unit}</span>}
+          </div>
+        </div>
+        
+        <div className={cn(
+          "p-3 rounded-xl",
+          status === "normal" && "bg-primary/10 text-primary",
+          status === "warning" && "bg-yellow-500/20 text-yellow-500",
+          status === "critical" && "bg-destructive/20 text-destructive"
+        )}>
+          <Icon className="w-6 h-6" />
         </div>
       </CardContent>
     </Card>

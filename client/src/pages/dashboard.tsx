@@ -104,17 +104,6 @@ export default function Dashboard() {
               </div>
 
               <div className="space-y-2">
-                <Label htmlFor="apikey">API Key (OpenWeather)</Label>
-                <Input 
-                  id="apikey" 
-                  type="password" 
-                  value="••••••••••••••••" 
-                  disabled 
-                  className="bg-background/50 border-white/10 opacity-50"
-                />
-              </div>
-
-              <div className="space-y-2">
                 <div className="flex justify-between">
                   <Label>Refresh Rate</Label>
                   <span className="text-xs font-mono text-primary">{refreshRate}s</span>
