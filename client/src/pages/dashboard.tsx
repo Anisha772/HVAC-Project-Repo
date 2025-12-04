@@ -55,11 +55,12 @@ export default function Dashboard() {
       // English
       "hot", "sweating", "burning", "warm", "boiling", "melting", "turn on ac", "ac on", "summer", "heat",
       // Hindi
-      "garmi", "garam", "paseena", "tapman", "ac chalao", "bohot garam", "garami",
+      "garmi", "garam", "paseena", "tapman", "ac chalao", "bohot garam", "garami", "on karo",
       "गर्मी", "गर्म", "पसीना", "तापमान",
       // Kannada
-      "sheke", "bisi", "uri", "bevaru", "ac haaku", "thumba sheke", "kaayuthide", "bisilu", "uri sheke",
-      "ಶಖೆ", "ಬಿಸಿ", "ಉರಿ", "ಬೆವರು", "ಎಸಿ ಹಾಕು", "ತುಂಬಾ ಶಖೆ", "ಕಾಯುತ್ತಿದೆ", "ಬಿಸಿಲು"
+      "sheke", "bisi", "uri", "bevaru", "ac haaku", "thumba sheke", "kaayuthide", "bisilu", "uri sheke", 
+      "ac on maadu", "ac on madi", "sheke aaguthide", "tumba sheke",
+      "ಶಖೆ", "ಬಿಸಿ", "ಉರಿ", "ಬೆವರು", "ಎಸಿ ಹಾಕು", "ತುಂಬಾ ಶಖೆ", "ಕಾಯುತ್ತಿದೆ", "ಬಿಸಿಲು", "ಎಸಿ ಆನ್ ಮಾಡಿ", "ಶಖೆ ಆಗುತ್ತಿದೆ"
     ].some(keyword => commandLower.includes(keyword));
 
     const isCold = [
@@ -70,7 +71,8 @@ export default function Dashboard() {
       "ठंडी", "सर्दी", "ठंडा", "कांप", "हीटर",
       // Kannada
       "chali", "thampu", "nadugu", "heater haaku", "thampagide", "tumba chali", "chali agtide",
-      "ಚಳಿ", "ತಂಪು", "ನಡುಗು", "ಹೀಟರ್ ಹಾಕು", "ತಂಪಾಗಿದೆ", "ತುಂಬಾ ಚಳಿ"
+      "heater on maadu", "heater on madi",
+      "ಚಳಿ", "ತಂಪು", "ನಡುಗು", "ಹೀಟರ್ ಹಾಕು", "ತಂಪಾಗಿದೆ", "ತುಂಬಾ ಚಳಿ", "ಹೀಟರ್ ಆನ್ ಮಾಡಿ"
     ].some(keyword => commandLower.includes(keyword));
 
     const isRainy = [
@@ -80,8 +82,8 @@ export default function Dashboard() {
       "baarish", "barish", "nami", "chipchipa", "geela",
       "बारिश", "नमी", "चिपचिपा", "गीला",
       // Kannada
-      "male", "malle", "teva", "tevamsha", "thampu gaali",
-      "ಮಳೆ", "ತೇವಾಂಶ", "ತಂಪು ಗಾಳಿ"
+      "male", "malle", "teva", "tevamsha", "thampu gaali", "teva jaasthi",
+      "ಮಳೆ", "ತೇವಾಂಶ", "ತಂಪು ಗಾಳಿ", "ತೇವಾಂಶ ಜಾಸ್ತಿ"
     ].some(keyword => commandLower.includes(keyword));
 
     const isEco = [
@@ -91,7 +93,7 @@ export default function Dashboard() {
       "bachao", "bijli", "kam", "kifayati", "bachat",
       "बचाओ", "बिजली", "कम", "किफायती", "बचत",
       // Kannada
-      "ulisi", "vidyut", "power", "bill", "kammi", "current ulisi", "ulitaaya",
+      "ulisi", "vidyut", "power", "bill", "kammi", "current ulisi", "ulitaaya", "currentulisi",
       "ಉಳಿಸಿ", "ವಿದ್ಯುತ್", "ಬಿಲ್", "ಕಮ್ಮಿ", "ಕರೆಂಟ್ ಉಳಿಸಿ", "ಉಳಿತಾಯ"
     ].some(keyword => commandLower.includes(keyword));
 
@@ -102,7 +104,7 @@ export default function Dashboard() {
       "aaram", "theek", "sahi", "mast", "samanya",
       "आराम", "ठीक", "सही", "मस्त", "सामान्य",
       // Kannada
-      "aaraama", "sari", "chennagide", "sama", "normal aagi", "aramagide",
+      "aaraama", "sari", "chennagide", "sama", "normal aagi", "aramagide", "normal madi",
       "ಆರಾಮ", "ಸರಿ", "ಚೆನ್ನಾಗಿದೆ", "ಸಮ", "ನಾರ್ಮಲ್ ಆಗಿ", "ಆರಾಮಾಗಿದೆ"
     ].some(keyword => commandLower.includes(keyword));
 
@@ -113,7 +115,7 @@ export default function Dashboard() {
       "band", "ruko", "jaa raha hu", "khali", "band karo",
       "बंद", "रुको", "जा रहा हूं", "खाली", "बंद करो",
       // Kannada
-      "nillisi", "bandh", "hoguthiddene", "khali", "off maadu", "nillisu",
+      "nillisi", "bandh", "hoguthiddene", "khali", "off maadu", "nillisu", "off madi",
       "ನಿಲ್ಲಿಸಿ", "ಬಂದ್", "ಹೋಗುತ್ತಿದ್ದೇನೆ", "ಖಾಲಿ", "ಆಫ್ ಮಾಡು", "ನಿಲ್ಲಿಸು"
     ].some(keyword => commandLower.includes(keyword));
 
@@ -148,7 +150,11 @@ export default function Dashboard() {
       message = "Simulating Vacancy";
       setpointMsg = "Power saving mode active. Set point is 28 degrees Celsius";
     } else {
-      toast({ title: "Unknown Command", description: "Try saying 'I am feeling hot', 'Thumba sheke', or 'Baarish ho rahi hai'", variant: "destructive" });
+      toast({ 
+        title: "Unknown Command", 
+        description: `Heard: "${command}". Try saying 'I am feeling hot', 'Thumba sheke', or 'Baarish ho rahi hai'`, 
+        variant: "destructive" 
+      });
       return;
     }
 
@@ -177,7 +183,7 @@ export default function Dashboard() {
     setDecision(newDecision);
 
     // Feedback
-    toast({ title: "Voice Command Recognized", description: message });
+    toast({ title: "Voice Command Recognized", description: `Heard: "${command}". ${message}` });
     speak(`${message}. ${setpointMsg}`);
   };
 
