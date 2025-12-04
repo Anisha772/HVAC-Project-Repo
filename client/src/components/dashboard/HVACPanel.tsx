@@ -1,14 +1,24 @@
 
 import { Card, CardContent } from "@/components/ui/card";
 import { HVACDecision } from "@/lib/hvac";
-import { Fan, Thermometer, Zap, Power } from "lucide-react";
+import { Fan, Thermometer, Zap, Power, Volume2 } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { Button } from "@/components/ui/button";
 
 interface HVACPanelProps {
   decision: HVACDecision;
 }
 
 export function HVACPanel({ decision }: HVACPanelProps) {
+  const speakSetpoint = () => {
+    if ('speechSynthesis' in window) {
+      const utterance = new SpeechSynthesisUtterance(
+        `The optimum AC set point is ${decision.setpoint} degrees Celsius.`
+      );
+      window.speechSynthesis.speak(utterance);
+    }
+  };
+
   return (
     <Card className="h-full border-none shadow-xl bg-card/50 backdrop-blur-xl overflow-hidden flex flex-col">
       {/* Header Status Bar */}
@@ -22,8 +32,19 @@ export function HVACPanel({ decision }: HVACPanelProps) {
           <Power className="w-4 h-4" />
           System Status
         </div>
-        <div className="font-bold text-sm tracking-wider">
-          {decision.status === 'saving' ? 'ECO ACTIVE' : 'NORMAL OPERATION'}
+        <div className="flex items-center gap-4">
+          <Button 
+            variant="ghost" 
+            size="sm" 
+            className="h-6 px-2 text-xs uppercase tracking-wider hover:bg-white/10"
+            onClick={speakSetpoint}
+          >
+            <Volume2 className="w-3 h-3 mr-2" />
+            Announce Setpoint
+          </Button>
+          <div className="font-bold text-sm tracking-wider">
+            {decision.status === 'saving' ? 'ECO ACTIVE' : 'NORMAL OPERATION'}
+          </div>
         </div>
       </div>
       

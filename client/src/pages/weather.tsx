@@ -4,7 +4,10 @@ import { fetchMockWeather, WeatherData } from "@/lib/mock-weather";
 import { useEffect, useState } from "react";
 import { CloudRain, Sun, Wind, ThermometerSun } from "lucide-react";
 
+import { useCity } from "@/lib/city-context";
+
 export function WeatherInsights() {
+  const { city } = useCity();
   const [forecast, setForecast] = useState<any[]>([]);
 
   useEffect(() => {
@@ -23,7 +26,7 @@ export function WeatherInsights() {
     <div className="space-y-6 p-6 lg:p-12 max-w-7xl mx-auto animate-in fade-in slide-in-from-bottom-4 duration-700">
       <div className="mb-8">
         <h1 className="text-3xl font-bold font-mono tracking-tight mb-2">Weather Insights</h1>
-        <p className="text-muted-foreground">Predictive analysis for HVAC optimization.</p>
+        <p className="text-muted-foreground">Predictive analysis for HVAC optimization in <span className="text-primary font-semibold">{city}</span>.</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">

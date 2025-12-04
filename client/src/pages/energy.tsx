@@ -2,7 +2,10 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, Tooltip, CartesianGrid, LineChart, Line } from "recharts";
 
+import { useCity } from "@/lib/city-context";
+
 export function EnergyAnalytics() {
+  const { city } = useCity();
   // Mock Energy Data
   const energyData = [
     { name: '00:00', kwh: 2.4, cost: 0.36 },
@@ -28,7 +31,7 @@ export function EnergyAnalytics() {
     <div className="space-y-6 p-6 lg:p-12 max-w-7xl mx-auto animate-in fade-in slide-in-from-bottom-4 duration-700">
       <div className="mb-8">
         <h1 className="text-3xl font-bold font-mono tracking-tight mb-2">Energy Analytics</h1>
-        <p className="text-muted-foreground">Consumption tracking and efficiency scoring.</p>
+        <p className="text-muted-foreground">Consumption tracking and efficiency scoring for <span className="text-primary font-semibold">{city}</span>.</p>
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">

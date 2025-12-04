@@ -13,8 +13,10 @@ import { Input } from "@/components/ui/input";
 import { useToast } from "@/hooks/use-toast";
 import bgImage from "@assets/generated_images/abstract_modern_smart_building_glass_facade_background.png";
 
+import { useCity } from "@/lib/city-context";
+
 export default function Dashboard() {
-  const [city, setCity] = useState("New York");
+  const { city, setCity } = useCity();
   const [weather, setWeather] = useState<WeatherData | null>(null);
   
   // Manual Override State
@@ -101,6 +103,7 @@ export default function Dashboard() {
             <MapPin className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-muted-foreground" />
             <Input 
               placeholder="Enter City Location..." 
+              defaultValue={city}
               className="pl-9 bg-background/50 border-primary/20"
               onKeyDown={(e) => {
                 if (e.key === 'Enter') {
