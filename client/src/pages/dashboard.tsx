@@ -46,34 +46,69 @@ export default function Dashboard() {
       }
     };
 
-    if (command.includes("cool") || command.includes("cooling") || command.includes("cold")) {
+    const commandLower = command.toLowerCase();
+
+    // Multilingual Keyword Matching
+    // English: hot, sweating, burning, warm | cold, freezing, shivering | eco, save | comfort, normal
+    // Hindi: garmi (hot), garam (hot), paseena (sweat) | thandi (cold), sardi (cold) | bachao (save) | aaram (comfort)
+    // Kannada: sheke (hot), bisi (hot) | chali (cold), thampu (cool/cold) | ulisi (save) | aaraama (comfort)
+    
+    const isHot = [
+      "hot", "sweating", "burning", "warm", "boiling", // English
+      "garmi", "garam", "paseena", "tapman jyada", // Hindi
+      "sheke", "bisi", "uri", "bevaru" // Kannada
+    ].some(keyword => commandLower.includes(keyword));
+
+    const isCold = [
+      "cold", "freezing", "shivering", "chilly", // English
+      "thandi", "sardi", "thanda", // Hindi
+      "chali", "thampu", "nadugu" // Kannada
+    ].some(keyword => commandLower.includes(keyword));
+
+    const isEco = [
+      "eco", "save", "energy", "bill", // English
+      "bachao", "bijli", // Hindi
+      "ulisi", "vidyut", "power" // Kannada
+    ].some(keyword => commandLower.includes(keyword));
+
+    const isComfort = [
+      "comfort", "normal", "relax", "good", // English
+      "aaram", "theek", // Hindi
+      "aaraama", "sari" // Kannada
+    ].some(keyword => commandLower.includes(keyword));
+
+    const isOff = [
+      "off", "stop", "shutdown", "leave", "vacant", // English
+      "band", "ruko", // Hindi
+      "nillisi", "bandh" // Kannada
+    ].some(keyword => commandLower.includes(keyword));
+
+
+    if (isHot || commandLower.includes("cool") || commandLower.includes("cooling")) {
       newTemp = 30;
       newPref = "comfort";
-      message = "Activating Cooling Mode";
-      // Based on logic: > 27°C -> Setpoint 23°C
+      message = "I understand you are feeling hot. Activating Cooling Mode";
       setpointMsg = "The AC set point is set to 23 degrees Celsius"; 
-    } else if (command.includes("heat") || command.includes("heating") || command.includes("hot") || command.includes("warm")) {
+    } else if (isCold || commandLower.includes("heat") || commandLower.includes("heating")) {
       newTemp = 18;
       newPref = "comfort";
-      message = "Activating Heating Mode";
-      // Based on logic: < 20°C -> Setpoint 25°C
+      message = "I understand you are feeling cold. Activating Heating Mode";
       setpointMsg = "The AC set point is set to 25 degrees Celsius";
-    } else if (command.includes("eco") || command.includes("save") || command.includes("energy")) {
+    } else if (isEco) {
       newPref = "eco";
-      message = "Activating Eco Preference";
-      // Logic: Eco preference usually overrides setpoint to 26°C or 28°C depending on occupancy
+      message = "Optimizing for Energy Saving";
       setpointMsg = "Optimizing set point for energy saving";
-    } else if (command.includes("comfort") || command.includes("normal")) {
+    } else if (isComfort) {
       newPref = "balanced";
-      newTemp = 24; // Optimal range
-      message = "Restoring Comfort Mode";
+      newTemp = 24; 
+      message = "Restoring Comfort Settings";
       setpointMsg = "The AC set point is set to 24 degrees Celsius";
-    } else if (command.includes("off") || command.includes("stop")) {
+    } else if (isOff) {
       newOccupancy = false;
       message = "Simulating Vacancy";
       setpointMsg = "Power saving mode active. Set point is 28 degrees Celsius";
     } else {
-      toast({ title: "Unknown Command", description: "Try 'Cooling', 'Heating', 'Eco', or 'Comfort'", variant: "destructive" });
+      toast({ title: "Unknown Command", description: "Try saying 'I am feeling hot' or 'Bahut garmi hai'", variant: "destructive" });
       return;
     }
 
