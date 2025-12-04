@@ -54,33 +54,48 @@ export default function Dashboard() {
     // Kannada: sheke (hot), bisi (hot) | chali (cold), thampu (cool/cold) | ulisi (save) | aaraama (comfort)
     
     const isHot = [
-      "hot", "sweating", "burning", "warm", "boiling", // English
-      "garmi", "garam", "paseena", "tapman jyada", // Hindi
-      "sheke", "bisi", "uri", "bevaru" // Kannada
+      // English
+      "hot", "sweating", "burning", "warm", "boiling", "melting", "turn on ac", "ac on",
+      // Hindi
+      "garmi", "garam", "paseena", "tapman", "ac chalao", "bohot garam",
+      // Kannada
+      "sheke", "bisi", "uri", "bevaru", "ac haaku", "thumba sheke", "kaayuthide", "bisilu"
     ].some(keyword => commandLower.includes(keyword));
 
     const isCold = [
-      "cold", "freezing", "shivering", "chilly", // English
-      "thandi", "sardi", "thanda", // Hindi
-      "chali", "thampu", "nadugu" // Kannada
+      // English
+      "cold", "freezing", "shivering", "chilly", "ice", "turn on heater", "heater on",
+      // Hindi
+      "thandi", "sardi", "thanda", "kaamp", "heater chalao",
+      // Kannada
+      "chali", "thampu", "nadugu", "heater haaku", "thampagide", "tumba chali"
     ].some(keyword => commandLower.includes(keyword));
 
     const isEco = [
-      "eco", "save", "energy", "bill", // English
-      "bachao", "bijli", // Hindi
-      "ulisi", "vidyut", "power" // Kannada
+      // English
+      "eco", "save", "energy", "bill", "efficient", "green",
+      // Hindi
+      "bachao", "bijli", "kam", "kifayati",
+      // Kannada
+      "ulisi", "vidyut", "power", "bill", "kammi", "current ulisi"
     ].some(keyword => commandLower.includes(keyword));
 
     const isComfort = [
-      "comfort", "normal", "relax", "good", // English
-      "aaram", "theek", // Hindi
-      "aaraama", "sari" // Kannada
+      // English
+      "comfort", "normal", "relax", "good", "fine", "okay", "reset",
+      // Hindi
+      "aaram", "theek", "sahi", "mast",
+      // Kannada
+      "aaraama", "sari", "chennagide", "sama", "normal aagi"
     ].some(keyword => commandLower.includes(keyword));
 
     const isOff = [
-      "off", "stop", "shutdown", "leave", "vacant", // English
-      "band", "ruko", // Hindi
-      "nillisi", "bandh" // Kannada
+      // English
+      "off", "stop", "shutdown", "leave", "vacant", "going out", "exit",
+      // Hindi
+      "band", "ruko", "jaa raha hu", "khali",
+      // Kannada
+      "nillisi", "bandh", "hoguthiddene", "khali", "off maadu"
     ].some(keyword => commandLower.includes(keyword));
 
 
