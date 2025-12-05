@@ -8,6 +8,7 @@ import { ManualOverride } from "@/components/dashboard/ManualOverride";
 import { VoiceControl } from "@/components/dashboard/VoiceControl";
 import { ZoneSelector, ZONES } from "@/components/dashboard/ZoneSelector";
 import { MaintenancePanel } from "@/components/dashboard/MaintenancePanel";
+import { AirQualityPanel } from "@/components/dashboard/AirQualityPanel";
 import { Scheduler } from "@/components/dashboard/Scheduler";
 import { CostEstimator } from "@/components/dashboard/CostEstimator";
 import { generateIndoorSensorData, getHVACDecision, IndoorData, HVACDecision } from "@/lib/hvac";
@@ -356,7 +357,7 @@ export default function Dashboard() {
            {!isManual && <div className="text-center text-xs text-muted-foreground mt-2">(Enable Manual Control to edit)</div>}
         </div>
 
-        {/* Middle: Sensor Readouts */}
+        {/* Middle: Sensor Readouts - Now condensed to fit AQI */}
         <div className="lg:col-span-6 grid grid-cols-2 gap-4 content-start">
             <StatCard 
               title="Indoor Temp" 
@@ -387,11 +388,12 @@ export default function Dashboard() {
         </div>
 
         {/* Right: Cost Estimator */}
-        <div className="lg:col-span-3">
+        <div className="lg:col-span-3 space-y-6">
             <CostEstimator 
               isEcoMode={preference === 'eco' || decision.mode.includes('Eco') || decision.mode.includes('Saving')} 
               powerUsageKw={decision.mode.includes('Cooling') ? 3.5 : decision.mode.includes('Heating') ? 4.2 : 0.8} 
             />
+            <AirQualityPanel />
         </div>
       </div>
       
