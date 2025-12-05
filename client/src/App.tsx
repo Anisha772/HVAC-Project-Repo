@@ -8,6 +8,7 @@ import NotFound from "@/pages/not-found";
 import Dashboard from "@/pages/dashboard";
 import { WeatherInsights } from "@/pages/weather";
 import { EnergyAnalytics } from "@/pages/energy";
+import AirQuality from "@/pages/air-quality";
 import { Navigation } from "@/components/Navigation";
 import bgImage from "@assets/generated_images/abstract_modern_smart_building_glass_facade_background.png";
 
@@ -15,6 +16,7 @@ function Router() {
   return (
     <Switch>
       <Route path="/" component={Dashboard} />
+      <Route path="/air-quality" component={AirQuality} />
       <Route path="/weather" component={WeatherInsights} />
       <Route path="/energy" component={EnergyAnalytics} />
       <Route component={NotFound} />
